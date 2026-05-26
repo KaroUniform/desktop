@@ -50,4 +50,12 @@ QmlButtonColor OpenCloudTheme::secondaryButtonColor() const
 {
     return {"#CA8DF5", "#19353F", "#B0B0B0"};
 }
+
+QString OpenCloudTheme::openIdConnectScopes() const
+{
+    // Include "groups" so IDPs whose group claim is scope-gated (Authelia,
+    // default-config Keycloak, Authentik) emit it, enabling server-side
+    // role mapping via PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM. See issue #217.
+    return QStringLiteral("openid offline_access email profile groups");
+}
 }

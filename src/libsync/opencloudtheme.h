@@ -27,5 +27,6 @@ public:
     QIcon wizardHeaderLogo() const override;
     QmlButtonColor primaryButtonColor() const override;
     QmlButtonColor secondaryButtonColor() const override;
+    QString openIdConnectScopes() const override;
 };
 }
